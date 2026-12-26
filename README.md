@@ -84,6 +84,7 @@ python -m ruff check .
 python -m eval.run_eval --model groq-gpt-oss-120b            # כל השאלות
 python -m eval.run_eval --model groq-gpt-oss-120b --resume   # להמשיך אחרי עצירה במכסה היומית
 python -m eval.run_eval --summarize eval/results/*.jsonl      # טבלת c/R ווילסון, בלי קריאות API
+python -m eval.plot                                           # הגרף של עמוד הנחיתה
 python -m eval.toolcall_check --models groq-gpt-oss-120b --repeats 10
 ```
 

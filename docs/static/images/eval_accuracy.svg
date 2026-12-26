@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 306" role="img" font-family="Assistant, Arial, sans-serif">
+<title>דיוק לכל מודל עם רווח סמך וילסון 95%</title>
+<rect width="720" height="306" fill="#ffffff"/>
+<text x="360.0" y="30" text-anchor="middle" font-size="18" font-weight="600" fill="#191919">כמה תשובות נכונות נתן כל מודל</text>
+<line x1="190.0" y1="62" x2="190.0" y2="248" stroke="#e7e7e7"/>
+<text x="190.0" y="268" text-anchor="middle" font-size="13" fill="#666666">50%</text>
+<line x1="278.0" y1="62" x2="278.0" y2="248" stroke="#e7e7e7"/>
+<text x="278.0" y="268" text-anchor="middle" font-size="13" fill="#666666">60%</text>
+<line x1="366.0" y1="62" x2="366.0" y2="248" stroke="#e7e7e7"/>
+<text x="366.0" y="268" text-anchor="middle" font-size="13" fill="#666666">70%</text>
+<line x1="454.0" y1="62" x2="454.0" y2="248" stroke="#e7e7e7"/>
+<text x="454.0" y="268" text-anchor="middle" font-size="13" fill="#666666">80%</text>
+<line x1="542.0" y1="62" x2="542.0" y2="248" stroke="#e7e7e7"/>
+<text x="542.0" y="268" text-anchor="middle" font-size="13" fill="#666666">90%</text>
+<line x1="630.0" y1="62" x2="630.0" y2="248" stroke="#e7e7e7"/>
+<text x="630.0" y="268" text-anchor="middle" font-size="13" fill="#666666">100%</text>
+<text x="174" y="98.0" text-anchor="end" font-size="15" fill="#191919">GPT-OSS 120B (Groq)</text>
+<line x1="491.8" y1="93.0" x2="624.7" y2="93.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="602.5" cy="93.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="654" y="98.0" font-size="15" fill="#191919">31/32</text>
+<text x="174" y="160.0" text-anchor="end" font-size="15" fill="#191919">GPT-OSS 20B (Groq)</text>
+<line x1="453.1" y1="155.0" x2="615.0" y2="155.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="575.0" cy="155.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="654" y="160.0" font-size="15" fill="#191919">30/32</text>
+<text x="174" y="222.0" text-anchor="end" font-size="15" fill="#191919">Qwen3.8 27B (Groq)</text>
+<line x1="491.8" y1="217.0" x2="624.7" y2="217.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="602.5" cy="217.0" r="6" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="654" y="222.0" font-size="15" fill="#191919">31/32</text>
+<text x="360.0" y="294" text-anchor="middle" font-size="13" fill="#666666">הנקודה היא הדיוק שנמדד, והקו הוא רווח סמך של 95% לפי וילסון</text>
+</svg>
