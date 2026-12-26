@@ -27,8 +27,7 @@
       </div>
 
       <div class="publication-links">
-        <!-- TODO: Streamlit URL after deployment -->
-        <a class="button is-dark is-rounded is-disabled" title="יעלה לאוויר בקרוב">דמו חי (בקרוב)</a>
+        <a class="button is-dark is-rounded" href="https://northwind-agent-he.streamlit.app">דמו חי</a>
         <a class="button is-dark is-rounded" href="https://github.com/mayag123/northwind-agent">קוד ב-GitHub</a>
         <!-- TODO: report PDF link -->
         <a class="button is-dark is-rounded is-disabled" title="יעלה בקרוב">דוח (בקרוב)</a>
@@ -90,6 +89,7 @@
     </div>
 
     <h3 class="title is-5 mt-5">שלושת הכלים של הסוכן</h3>
+    <div class="table-container">
     <table class="table is-fullwidth is-striped">
       <thead><tr><th>כלי</th><th>מה הוא עושה</th><th>מה הוא מחזיר</th></tr></thead>
       <tbody>
@@ -98,6 +98,7 @@
         <tr><td><code>run_select_query(sql)</code></td><td>מריץ שאילתת SELECT</td><td>עד 50 שורות, או הודעת שגיאה</td></tr>
       </tbody>
     </table>
+    </div>
 
     <h3 class="title is-5">הסוכן יכול רק לקרוא</h3>
     <p class="mb-4">לא רצינו לסמוך על זה שהמודל יתנהג יפה, אז ההגנות נמצאות בקוד עצמו:</p>
@@ -140,21 +141,32 @@
       </p>
     </div>
 
-    <h3 class="title is-5">האם המודל יודע להפעיל כלי</h3>
-    <p class="mb-3">בדיקה ראשונה מ-20.12.2026, עם 10 קריאות לכל מודל:</p>
-    <table class="table is-fullwidth is-striped">
-      <thead><tr><th>מודל</th><th>הצלחות</th><th>רווח סמך 95%</th></tr></thead>
-      <tbody>
-        <tr><td>GPT-OSS 120B (Groq)</td><td>10/10</td><td dir="ltr">[0.72, 1.00]</td></tr>
-        <tr><td>GPT-OSS 20B (Groq)</td><td>10/10</td><td dir="ltr">[0.72, 1.00]</td></tr>
-        <tr><td>GLM 5.3 (OpenRouter)</td><td>10/10</td><td dir="ltr">[0.72, 1.00]</td></tr>
-        <tr><td>Qwen3.8 27B (Groq)</td><td>8/10 <small>(שתי קריאות נחסמו במגבלת הקצב)</small></td><td dir="ltr">[0.49, 0.94]</td></tr>
-      </tbody>
-    </table>
+    <h3 class="title is-5">המודל שבחרנו: GPT-OSS 120B</h3>
+    <figure class="eval-chart">
+      <img src="static/images/eval_accuracy.svg" alt="אחוז התשובות הנכונות לכל מודל עם רווח סמך 95%: GPT-OSS 120B ענה נכון על 31 מתוך 32, GPT-OSS 20B על 30 ו-Qwen3.8 27B על 31">
+    </figure>
 
-    <!-- TODO: results of run_eval.py: table per model and question type + chart -->
-    <div class="notification is-info is-light">
-      ההרצה המלאה עוד לא הסתיימה. כאן יופיעו התוצאות והמודל שבחרנו.
+    <div class="table-container">
+      <table class="table is-fullwidth is-striped">
+        <thead><tr><th>מודל</th><th>נכונות</th><th>רווח סמך 95%</th><th>רגילות</th><th>מקרי קצה</th><th>בלי תשובה</th><th>זמן לשאלה (חציון)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>GPT-OSS 120B</strong></td><td>31/32</td><td><span dir="ltr">[0.84, 0.99]</span></td><td>18/18</td><td>7/8</td><td>6/6</td><td>19.5 שניות</td></tr>
+          <tr><td>GPT-OSS 20B</td><td>30/32</td><td><span dir="ltr">[0.80, 0.98]</span></td><td>18/18</td><td>6/8</td><td>6/6</td><td>20.1 שניות</td></tr>
+          <tr><td>Qwen3.8 27B</td><td>31/32</td><td><span dir="ltr">[0.84, 0.99]</span></td><td>18/18</td><td>8/8</td><td>5/6</td><td>2.3 שניות</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="content">
+      <p>
+        רווחי הסמך חופפים, ולכן אי אפשר לקבוע לפי 32 שאלות מי מהמודלים מדויק יותר. הבחירה נעשתה לפי השימוש בפועל. Qwen מהיר בהרבה, אבל ב-21 מתוך 32 השאלות נאלצנו לחכות בגלל מגבלת הקצב של השכבה החינמית. GPT-OSS 20B ביקש הבהרה בשתי שאלות שאפשר היה לענות עליהן.
+      </p>
+      <p>
+        גם המודל שבחרנו טעה פעם אחת: כששאלנו על שלושת הלקוחות המובילים, הוא חישב נכון אבל החזיר קודים של לקוחות במקום שמות. הכשל היחיד של Qwen הוא תשובה נכונה שהבדיקה שלנו לא זיהתה. השארנו אותו ככישלון, כדי לא לשנות את כללי הבדיקה אחרי שראינו את התוצאות.
+      </p>
+      <p>
+        <a href="https://github.com/mayag123/northwind-agent/tree/main/eval">השאלות וכל התשובות של המודלים</a> נמצאות בריפו.
+      </p>
     </div>
   </div>
 </section>
