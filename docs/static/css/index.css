@@ -33,11 +33,6 @@ code, pre, [dir="ltr"] {
   gap: 0.5rem;
 }
 
-.button.is-disabled {
-  opacity: 0.55;
-  pointer-events: none;
-}
-
 .demo-video {
   display: block;
   width: 100%;
