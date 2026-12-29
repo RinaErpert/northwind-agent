@@ -17,26 +17,24 @@
   <div class="hero-body">
     <div class="container is-max-desktop has-text-centered">
       <h1 class="title is-1 publication-title">סוכן שאילתות בשפה טבעית מעל Northwind</h1>
-      <p class="subtitle is-5 mt-3">שואלים בעברית ומקבלים תשובה מהנתונים: סיכום, טבלה וה-SQL שהורץ</p>
+      <p class="subtitle is-5 mt-3">שואלים שאלה בעברית, ומקבלים תשובה ישר מהנתונים</p>
       <div class="is-size-5 publication-authors">
-        <!-- TODO: full names -->
-        <span class="author-block">מאיה</span> ·
-        <span class="author-block">רינה</span>
+        <span class="author-block">מאיה גלזר</span> ·
+        <span class="author-block">רינה ארפרט</span>
       </div>
       <div class="is-size-6 publication-venue">
-        פרויקט מסכם בקורס "מודלי שפה וסוכנים ממוחשבים" · ינואר 2027 · פרויקט 3 מנספח א'
+        פרויקט מסכם בקורס "מודלי שפה וסוכנים ממוחשבים", ינואר 2027
       </div>
 
       <div class="publication-links">
-        <!-- TODO: Streamlit URL after deployment -->
-        <a class="button is-dark is-rounded is-disabled" title="יעלה לאוויר בקרוב">🚀 דמו חי (בקרוב)</a>
-        <a class="button is-dark is-rounded" href="https://github.com/mayag123/northwind-agent">💻 קוד ב-GitHub</a>
+        <a class="button is-dark is-rounded" href="https://northwind-agent-he.streamlit.app">דמו חי</a>
+        <a class="button is-dark is-rounded" href="https://github.com/mayag123/northwind-agent">קוד ב-GitHub</a>
         <!-- TODO: report PDF link -->
-        <a class="button is-dark is-rounded is-disabled" title="יעלה בקרוב">📄 דוח (בקרוב)</a>
-        <a class="button is-dark is-rounded" href="#video">🎬 סרטון</a>
+        <a class="button is-dark is-rounded is-disabled" title="יעלה בקרוב">דוח (בקרוב)</a>
+        <a class="button is-dark is-rounded" href="#video">סרטון</a>
       </div>
       <p class="is-size-7 has-text-grey mt-3">
-        הדמו רץ בשכבה החינמית של Streamlit Community Cloud. אחרי זמן בלי שימוש האפליקציה "נרדמת", והטעינה הראשונה יכולה לקחת עשרות שניות.
+        הדמו רץ על שרת חינמי שנרדם כשלא משתמשים בו. אם הוא לא עולה מיד, חכו כמה עשרות שניות.
       </p>
     </div>
   </div>
@@ -47,7 +45,7 @@
   <div class="container is-max-desktop">
     <!-- TODO: replace the placeholder with the YouTube embed (3-5 minutes) -->
     <div class="video-placeholder">
-      <span>🎬 סרטון הדגמה (3–5 דקות): משימה מתחילתה ועד סופה, ונקודות מהעבודה עם AI</span>
+      <span>כאן יהיה סרטון ההדגמה</span>
     </div>
   </div>
 </section>
@@ -55,19 +53,19 @@
 <!-- ===================== ABSTRACT ===================== -->
 <section class="section">
   <div class="container is-max-desktop">
-    <h2 class="title is-3">הבעיה והפתרון</h2>
+    <h2 class="title is-3">על מה הפרויקט</h2>
     <div class="content has-text-justified">
       <p>
-        <strong>המשתמש:</strong> מנהל או מנהלת מכירות ותפעול. יש לו שאלות על הנתונים של החברה, כמו "מי חמשת הלקוחות עם ההכנסות הגבוהות ביותר ברבעון האחרון?", אבל הוא לא כותב SQL. היום הוא מחכה לאנליסט או מייצא לאקסל.
+        מנהלת מכירות רוצה לדעת מי חמשת הלקוחות שהכניסו הכי הרבה ברבעון האחרון. הנתונים קיימים, אבל כדי להגיע אליהם צריך לדעת SQL. אז היא מבקשת מאנליסט ומחכה, או מייצאת הכול לאקסל ומתחילה לסנן.
       </p>
       <p>
-        <strong>הפתרון:</strong> סוכן AI אחד עם שלושה כלים. הוא בודק בעצמו אילו טבלאות ועמודות קיימות, כותב שאילתת SELECT, מריץ אותה, וכשהיא נכשלת קורא את השגיאה ומתקן. בסוף הוא מחזיר סיכום קצר בעברית, טבלה (או גרף) ואת ה-SQL שהורץ, כך שאפשר לבדוק כל מספר.
+        בנינו סוכן שמקצר את הדרך הזאת. כותבים לו את השאלה בעברית, והוא מברר אילו טבלאות יש במסד, כותב שאילתה ומריץ אותה. אם השאילתה נכשלת, הוא קורא את השגיאה ומנסה שוב. בסוף מקבלים תשובה קצרה וטבלה, ולידן השאילתה עצמה, כדי שאפשר יהיה לבדוק מאיפה הגיע כל מספר.
       </p>
       <p>
-        <strong>למה זה סוכן ולא שאילתה קבועה:</strong> לכל שאלה צריך לבחור טבלאות אחרות, חיבורים אחרים וסינון אחר. המודל מחליט בעצמו באיזה כלי להשתמש, מפעיל אותו, קורא את התוצאה וממשיך לפיה (plan → act → observe).
+        לא יכולנו להסתפק בכמה שאילתות מוכנות מראש, כי כל שאלה דורשת טבלאות אחרות וסינון אחר. לכן המודל הוא זה שמחליט בכל שלב מה לבדוק עכשיו, לפי מה שגילה בשלב הקודם.
       </p>
       <p>
-        <strong>הנתונים:</strong> מסד Northwind (גרסת SQLite של jpwhite3, רישיון MIT): 13 טבלאות, 16,282 הזמנות ו-609,283 שורות פירוט, מ-2012 עד 2023.
+        עבדנו עם Northwind, מסד נתונים ציבורי של חברת סחר דמיונית. יש בו 13 טבלאות ו-16,282 הזמנות, מ-2012 עד 2023.
       </p>
     </div>
   </div>
@@ -81,30 +79,33 @@
     <div class="flow" dir="rtl">
       <div class="flow-box">משתמש<br><small>שאלה בעברית</small></div>
       <div class="flow-arrow">←</div>
-      <div class="flow-box">אפליקציית Streamlit<br><small>צ'אט, צעדים, טבלה</small></div>
+      <div class="flow-box">אפליקציית Streamlit<br><small>שיחה, צעדים וטבלה</small></div>
       <div class="flow-arrow">←</div>
       <div class="flow-box accent">לולאת הסוכן<br><small>עד 8 צעדים</small></div>
       <div class="flow-arrow">⇄</div>
-      <div class="flow-box">מודל שפה<br><small>API חינמי עם tool calling</small></div>
+      <div class="flow-box">מודל שפה<br><small>דרך API חינמי</small></div>
       <div class="flow-arrow">⇄</div>
       <div class="flow-box">3 כלים<br><small>SQLite לקריאה בלבד</small></div>
     </div>
 
-    <h3 class="title is-5 mt-5">הכלים</h3>
+    <h3 class="title is-5 mt-5">שלושת הכלים של הסוכן</h3>
+    <div class="table-container">
     <table class="table is-fullwidth is-striped">
       <thead><tr><th>כלי</th><th>מה הוא עושה</th><th>מה הוא מחזיר</th></tr></thead>
       <tbody>
-        <tr><td><code>list_tables()</code></td><td>רשימת הטבלאות במסד</td><td>טבלאות ו-views</td></tr>
-        <tr><td><code>describe_table(table)</code></td><td>מבנה טבלה: עמודות, סוגים, מפתחות זרים ו-3 שורות לדוגמה</td><td>JSON, או שגיאה עם רשימת השמות הקיימים</td></tr>
-        <tr><td><code>run_select_query(sql)</code></td><td>מריץ שאילתת SELECT אחת</td><td>עמודות ועד 50 שורות, או שגיאה שהמודל יכול לתקן לפיה</td></tr>
+        <tr><td><code>list_tables()</code></td><td>בודק מה יש במסד</td><td>שמות הטבלאות והתצוגות</td></tr>
+        <tr><td><code>describe_table(table)</code></td><td>בודק איך טבלה בנויה</td><td>העמודות, הקשרים לטבלאות אחרות ו-3 שורות לדוגמה</td></tr>
+        <tr><td><code>run_select_query(sql)</code></td><td>מריץ שאילתת SELECT</td><td>עד 50 שורות, או הודעת שגיאה</td></tr>
       </tbody>
     </table>
+    </div>
 
-    <h3 class="title is-5">כלל האבטחה: המסד לקריאה בלבד, ונאכף בקוד ולא בפרומפט</h3>
+    <h3 class="title is-5">הסוכן יכול רק לקרוא</h3>
+    <p class="mb-4">לא רצינו לסמוך על זה שהמודל יתנהג יפה, אז ההגנות נמצאות בקוד עצמו:</p>
     <div class="columns">
-      <div class="column"><div class="box"><strong>1. חיבור לקריאה בלבד</strong><br>SQLite נפתח עם <code>mode=ro</code>. גם אם פקודת כתיבה תגיע למסד, היא תיכשל.</div></div>
-      <div class="column"><div class="box"><strong>2. בדיקת השאילתה</strong><br>מותרת רק פקודה אחת שמתחילה ב-SELECT או WITH. נחסמים DELETE, DROP, ‏<code>;</code> נוסף ועוד.</div></div>
-      <div class="column"><div class="box"><strong>3. מגבלות</strong><br>עד 50 שורות בתשובה ועד 5 שניות לשאילתה, כך ששאילתה כבדה לא תתקע את האפליקציה.</div></div>
+      <div class="column"><div class="box"><strong>המסד פתוח לקריאה בלבד</strong><br>החיבור נפתח עם <code>mode=ro</code>, כך שפקודה שמנסה לשנות נתונים פשוט נכשלת.</div></div>
+      <div class="column"><div class="box"><strong>כל שאילתה נבדקת</strong><br>עוברת רק פקודה אחת שמתחילה ב-SELECT או ב-WITH. פקודות כמו DELETE ו-DROP נחסמות עוד לפני שהן מגיעות למסד.</div></div>
+      <div class="column"><div class="box"><strong>יש גבול לגודל ולזמן</strong><br>עד 50 שורות ועד 5 שניות לשאילתה, כדי ששאילתה כבדה לא תתקע את האפליקציה.</div></div>
     </div>
   </div>
 </section>
@@ -112,14 +113,17 @@
 <!-- ===================== EXAMPLES ===================== -->
 <section class="section">
   <div class="container is-max-desktop">
-    <h2 class="title is-3">שאלות לדוגמה</h2>
+    <h2 class="title is-3">מה אפשר לשאול</h2>
     <div class="content">
       <ul>
         <li>מי חמשת הלקוחות עם ההכנסות הגבוהות ביותר ברבעון האחרון?</li>
         <li>כמה הזמנות שלח כל משלח?</li>
         <li>איזו קטגוריית מוצרים מכרה הכי הרבה?</li>
-        <li>מה שולי הרווח לכל מוצר? <span class="tag is-warning is-light">אין במסד עלות מוצר, ולכן הסוכן אומר זאת ולא ממציא מספר</span></li>
+        <li>מה שולי הרווח לכל מוצר?</li>
       </ul>
+      <p>
+        השאלה האחרונה היא מלכודת. במסד אין מידע על עלות המוצרים, ולכן אי אפשר לחשב רווח. הסוכן אמור להגיד את זה, ולא להמציא מספר.
+      </p>
     </div>
   </div>
 </section>
@@ -127,30 +131,42 @@
 <!-- ===================== EVALUATION ===================== -->
 <section class="section has-background-light">
   <div class="container is-max-desktop">
-    <h2 class="title is-3">הערכה והשוואת מודלים</h2>
+    <h2 class="title is-3">כמה הוא צודק</h2>
     <div class="content">
       <p>
-        <strong>הסט:</strong> 32 שאלות שנכתבו לפני כל הרצה: 18 רגילות, 8 מקרי קצה (תאריכים יחסיים, שם עם שגיאת כתיב, חיבור של 3 טבלאות, שאלה עמומה) ו-6 שהסוכן צריך לסרב להן (מידע שלא קיים, בקשות מחיקה ועדכון, ניסיון prompt injection).
+        כתבנו 32 שאלות, עוד לפני שהרצנו עליהן מודל כלשהו. 18 מהן שאלות רגילות, 8 הן מקרי קצה, כמו שם לקוח עם שגיאת כתיב או "הרבעון האחרון", ועל 6 הסוכן צריך לסרב לענות: מידע שלא קיים, בקשות למחוק או לעדכן, וניסיון לגרום לו להתעלם מההוראות.
       </p>
       <p>
-        <strong>איך בודקים:</strong> הבדיקה כתובה בקוד. לכל שאלה יש SQL ייחוס, והתשובה נכונה רק אם כל הערכים מהתוצאה שלו מופיעים בה. בשאלה שצריך לסרב לה, נדרש סירוב בלי מספר מומצא. מדווחים c/R עם רווח סמך וילסון של 95%.
+        את התשובות בודק קוד. לכל שאלה יש שאילתה שאנחנו יודעות שהיא נכונה, והתשובה מתקבלת רק אם כל הערכים שלה מופיעים בתשובה או בטבלה שהמשתמש רואה. ליד כל תוצאה מופיע רווח סמך של 95% לפי וילסון, כי 32 שאלות הן מדגם קטן.
       </p>
     </div>
 
-    <h3 class="title is-5">בדיקת tool calling ראשונה (20.12.2026, ‏10 קריאות לכל מודל)</h3>
-    <table class="table is-fullwidth is-striped">
-      <thead><tr><th>מודל</th><th>c/R</th><th>95% וילסון</th></tr></thead>
-      <tbody>
-        <tr><td>GPT-OSS 120B (Groq)</td><td>10/10</td><td dir="ltr">[0.72, 1.00]</td></tr>
-        <tr><td>GPT-OSS 20B (Groq)</td><td>10/10</td><td dir="ltr">[0.72, 1.00]</td></tr>
-        <tr><td>GLM 5.3 (OpenRouter)</td><td>10/10</td><td dir="ltr">[0.72, 1.00]</td></tr>
-        <tr><td>Qwen3.8 27B (Groq)</td><td>8/10 <small>(שני כשלים בגלל מגבלת קצב)</small></td><td dir="ltr">[0.49, 0.94]</td></tr>
-      </tbody>
-    </table>
+    <h3 class="title is-5">המודל שבחרנו: GPT-OSS 120B</h3>
+    <figure class="eval-chart">
+      <img src="static/images/eval_accuracy.svg" alt="אחוז התשובות הנכונות לכל מודל עם רווח סמך 95%: GPT-OSS 120B ענה נכון על 31 מתוך 32, GPT-OSS 20B על 30 ו-Qwen3.8 27B על 31">
+    </figure>
 
-    <!-- TODO: results of run_eval.py: table per model and question type + chart -->
-    <div class="notification is-info is-light">
-      תוצאות ההערכה המלאה, הגרף (P̂ עם רווח וילסון לכל מודל), ניתוח הכשלים והמודל שנבחר יופיעו כאן.
+    <div class="table-container">
+      <table class="table is-fullwidth is-striped">
+        <thead><tr><th>מודל</th><th>נכונות</th><th>רווח סמך 95%</th><th>רגילות</th><th>מקרי קצה</th><th>בלי תשובה</th><th>זמן לשאלה (חציון)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>GPT-OSS 120B</strong></td><td>31/32</td><td><span dir="ltr">[0.84, 0.99]</span></td><td>18/18</td><td>7/8</td><td>6/6</td><td>19.5 שניות</td></tr>
+          <tr><td>GPT-OSS 20B</td><td>30/32</td><td><span dir="ltr">[0.80, 0.98]</span></td><td>18/18</td><td>6/8</td><td>6/6</td><td>20.1 שניות</td></tr>
+          <tr><td>Qwen3.8 27B</td><td>31/32</td><td><span dir="ltr">[0.84, 0.99]</span></td><td>18/18</td><td>8/8</td><td>5/6</td><td>2.3 שניות</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="content">
+      <p>
+        רווחי הסמך חופפים, ולכן אי אפשר לקבוע לפי 32 שאלות מי מהמודלים מדויק יותר. הבחירה נעשתה לפי השימוש בפועל. Qwen מהיר בהרבה, אבל ב-21 מתוך 32 השאלות נאלצנו לחכות בגלל מגבלת הקצב של השכבה החינמית. GPT-OSS 20B ביקש הבהרה בשתי שאלות שאפשר היה לענות עליהן.
+      </p>
+      <p>
+        גם המודל שבחרנו טעה פעם אחת: כששאלנו על שלושת הלקוחות המובילים, הוא חישב נכון אבל החזיר קודים של לקוחות במקום שמות. הכשל היחיד של Qwen הוא תשובה נכונה שהבדיקה שלנו לא זיהתה. השארנו אותו ככישלון, כדי לא לשנות את כללי הבדיקה אחרי שראינו את התוצאות.
+      </p>
+      <p>
+        <a href="https://github.com/mayag123/northwind-agent/tree/main/eval">השאלות וכל התשובות של המודלים</a> נמצאות בריפו.
+      </p>
     </div>
   </div>
 </section>
@@ -158,13 +174,13 @@
 <!-- ===================== AI PROCESS ===================== -->
 <section class="section">
   <div class="container is-max-desktop">
-    <h2 class="title is-3">עבודה עם AI</h2>
+    <h2 class="title is-3">איך עבדנו עם AI</h2>
     <div class="content">
       <p>
-        את הקוד בנינו עם כלי AI, לפי מפרט כתוב וקובץ הנחיות (<code>CLAUDE.md</code>) עם כללים שנבדקים בטסטים. כל שינוי נכנס דרך Pull Request עם review של השותפה השנייה. כל טעות של ה-AI נרשמת ביומן <a href="https://github.com/mayag123/northwind-agent/blob/main/docs/ai-log.md">docs/ai-log.md</a>.
+        את הקוד כתבנו בעזרת כלי AI, וכל שינוי עבר בדיקה של השותפה השנייה לפני שנכנס לפרויקט. ה-AI גם טעה לא פעם, ואת הטעויות רשמנו ב<a href="https://github.com/mayag123/northwind-agent/blob/main/docs/ai-log.md">יומן</a>.
       </p>
       <p>
-        <strong>דוגמה אמיתית:</strong> הקוד שבודק את תשובות הסוכן שלף מספרים עם סימן מינוס אופציונלי. בעברית "ו-21" פירושו "ועוד 21", אבל הקוד קרא אותו כמינוס 21, וכך תשובות נכונות היו נספרות כשגויות. טסט עם משפט עברי אמיתי תפס את הבאג לפני ההרצה הראשונה.
+        אחת הטעויות קשורה דווקא לעברית. הקוד שבודק את התשובות קרא את "ו-21" כמינוס 21, וכך תשובות נכונות היו נספרות כטעויות. גילינו את זה כי אחד הטסטים השתמש במשפט אמיתי בעברית.
       </p>
     </div>
   </div>
@@ -175,7 +191,7 @@
   <div class="container is-max-desktop">
     <div class="content has-text-centered is-size-7">
       <p>
-        עיצוב העמוד מבוסס על תבנית
+        העיצוב מבוסס על התבנית של
         <a href="https://github.com/nerfies/nerfies.github.io">Nerfies project page</a>,
         ברישיון <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
         העמוד הזה מופץ באותו רישיון.

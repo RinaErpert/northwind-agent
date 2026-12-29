@@ -89,6 +89,20 @@ code, pre, [dir="ltr"] {
   text-align: right;
 }
 
+.eval-chart {
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+
+.eval-chart img {
+  width: 100%;
+  max-width: 760px;
+}
+
+.table [dir="ltr"] {
+  white-space: nowrap;
+}
+
 .footer {
   padding: 2rem 1.5rem;
 }
