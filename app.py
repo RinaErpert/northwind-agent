@@ -60,16 +60,28 @@ def to_dataframe(table: dict | None) -> pd.DataFrame | None:
 
 
 def chart_columns(df: pd.DataFrame | None) -> tuple[str, str] | None:
-    """(label column, value column) when the table is exactly one text and one number column."""
-    if df is None or df.empty or df.shape[1] != 2:
+    """(label column, value column) when the table is one text and one number column.
+
+    The model sometimes adds an ID column next to the name (CustomerID, CompanyName, Revenue).
+    With more than two columns the ID columns are ignored, so the chart still appears.
+    """
+    if df is None or df.empty:
         return None
-    first, second = df.columns
+    names = list(df.columns)
+    if len(names) > 2:
+        names = [c for c in names if not str(c).endswith(("ID", "Id", "_id"))]
+    if len(names) != 2:
+        return None
+    first, second = names
     numeric = [pd.api.types.is_numeric_dtype(df[c]) for c in (first, second)]
     if numeric == [False, True]:
-        return first, second
-    if numeric == [True, False]:
-        return second, first
-    return None
+        label, value = first, second
+    elif numeric == [True, False]:
+        label, value = second, first
+    else:
+        return None
+    # Two rows with the same label would be drawn as one bar with their sum: no chart then.
+    return None if df[label].duplicated().any() else (label, value)
 
 
 def bar_chart(df: pd.DataFrame, label: str, value: str) -> alt.Chart:
