@@ -20,7 +20,7 @@ from src.llm import MissingKeyError, load_models, make_client
 from src.tools import FUNCTIONS, TOOL_SCHEMAS
 
 MAX_QUESTION_CHARS = 2000
-MAX_RATE_LIMIT_WAIT_S = 10.0
+MAX_RATE_LIMIT_WAIT_S = 60.0  # the providers' limits are per minute
 DEFAULT_RATE_LIMIT_WAIT_S = 5.0
 
 # Kept as module attributes so tests can replace the sleep and never actually wait.
@@ -111,7 +111,7 @@ def _clean_history(history: list[dict] | None) -> list[dict]:
 
 
 def _retry_after_seconds(exc: openai.RateLimitError) -> float:
-    """Seconds to wait before the single retry: Retry-After if given, never more than 10."""
+    """Seconds to wait before the single retry: Retry-After if given, never more than 60."""
     try:
         value = float(exc.response.headers.get("retry-after", ""))
     except (AttributeError, TypeError, ValueError):

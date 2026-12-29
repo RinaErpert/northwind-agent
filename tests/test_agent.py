@@ -162,12 +162,12 @@ def test_7_two_tool_calls_in_one_reply(fixture_db):
 
 
 def test_8_rate_limit_twice(no_waiting):
-    client = FakeClient([rate_limit_error(retry_after=30), rate_limit_error()])
+    client = FakeClient([rate_limit_error(retry_after=300), rate_limit_error()])
     result = agent.run_agent("שאלה", client=client)
     assert result.status == "rate_limited"
     assert "מגבלת הקצב" in result.answer
     assert result.requests == 2
-    assert no_waiting == [10.0]  # waited once, capped at 10 seconds
+    assert no_waiting == [60.0]  # waited once, capped at 60 seconds
 
 
 def test_9_empty_question_sends_nothing():
@@ -201,6 +201,14 @@ def test_rate_limit_once_then_success_waits_and_retries(no_waiting):
     assert result.status == "ok"
     assert result.requests == 2
     assert no_waiting == [2.0]
+
+
+def test_rate_limit_waits_as_long_as_the_provider_asks_within_a_minute(no_waiting):
+    """Groq limits are per minute; the old 10 second cap retried too early and failed again."""
+    client = FakeClient([rate_limit_error(retry_after=45), reply("תשובה")])
+    result = agent.run_agent("שאלה", client=client)
+    assert result.status == "ok"
+    assert no_waiting == [45.0]
 
 
 def test_question_too_long_is_bad_input():
