@@ -57,6 +57,31 @@ def test_chart_columns_none_when_not_one_text_one_number(df):
     assert app.chart_columns(df) is None
 
 
+@pytest.mark.parametrize(
+    "ids",
+    [
+        {"CustomerID": ["LAZYK", "BERGS"]},  # text ID
+        {"ShipperID": [1, 2]},  # number ID
+        {"customer_id": [1, 2]},
+    ],
+)
+def test_chart_columns_ignores_an_id_column_next_to_the_name(ids):
+    """Seen on the live app: the model returned ID, name and number, and no chart appeared."""
+    df = pd.DataFrame({**ids, "CompanyName": ["Lazy K", "Berglunds"], "Revenue": [187.0, 120.0]})
+    assert app.chart_columns(df) == ("CompanyName", "Revenue")
+
+
+def test_chart_columns_uses_the_id_when_there_is_no_name():
+    df = pd.DataFrame({"CustomerID": ["LAZYK", "BERGS"], "Revenue": [187.0, 120.0]})
+    assert app.chart_columns(df) == ("CustomerID", "Revenue")
+
+
+def test_chart_columns_none_when_two_rows_have_the_same_label():
+    """Without the ID, two customers with the same name would become one bar with their sum."""
+    df = pd.DataFrame({"ID": [1, 2], "name": ["Dana", "Dana"], "n": [3, 4]})
+    assert app.chart_columns(df) is None
+
+
 def chart_spec(df):
     label, value = app.chart_columns(df)
     return app.bar_chart(df, label, value).to_dict()

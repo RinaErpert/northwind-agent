@@ -135,7 +135,7 @@ def run_agent(question: str, history: list[dict] | None = None, *,
      - `TypeError` מהפונקציה, כלומר ארגומנט חסר או מיותר: `{"error": "bad arguments"}`.
      - שומרים `Step`, ומוסיפים הודעה עם `role: "tool"`, ‏`tool_call_id` ו-`content=json.dumps(result, ensure_ascii=False)`.
 4. אם הסבבים נגמרו: `status="max_steps"`, ותשובה מובנת ("לא הצלחתי להגיע לתשובה בתוך מספר הצעדים המותר. נסו לנסח את השאלה בצורה ממוקדת יותר.").
-5. **שגיאה 429** (`openai.RateLimitError`): ממתינים פעם אחת, לפי `Retry-After` אם יש, ולכל היותר 10 שניות, ומנסים שוב. אם נכשל שוב: `status="rate_limited"`, ותשובה: "הגענו למגבלת הקצב של ספק המודל. נסו שוב בעוד דקה, או בחרו מודל אחר בסרגל הצד."
+5. **שגיאה 429** (`openai.RateLimitError`): ממתינים פעם אחת, לפי `Retry-After` אם יש, ולכל היותר 60 שניות, ומנסים שוב. אם נכשל שוב: `status="rate_limited"`, ותשובה: "הגענו למגבלת הקצב של ספק המודל. נסו שוב בעוד דקה, או בחרו מודל אחר בסרגל הצד."
 6. שגיאה אחרת של הספק (`openai.APIError`, שגיאת חיבור, timeout): `status="provider_error"`, ותשובה מובנת. **בלי traceback.**
 7. מפתח חסר (`MissingKeyError`): `status="provider_error"`, וההודעה מסבירה איזה מפתח חסר.
 
