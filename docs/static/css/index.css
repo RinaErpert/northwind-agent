@@ -33,22 +33,13 @@ code, pre, [dir="ltr"] {
   gap: 0.5rem;
 }
 
-.button.is-disabled {
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.video-placeholder {
+.demo-video {
+  display: block;
+  width: 100%;
   aspect-ratio: 16 / 9;
+  border: 0;
   border-radius: 12px;
-  background: linear-gradient(135deg, #1f2937, #374151);
-  color: #f3f4f6;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 2rem;
-  font-size: 1.1rem;
+  background: #1f2937;
 }
 
 .flow {

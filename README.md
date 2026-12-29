@@ -8,7 +8,7 @@
 
 - דמו חי: https://northwind-agent-he.streamlit.app
 - עמוד נחיתה: https://mayag123.github.io/northwind-agent/
-- דוח: _(יתווסף)_
+- דוח: [docs/report.pdf](docs/report.pdf)
 
 ## הכלים
 | כלי | מקבל | מחזיר |

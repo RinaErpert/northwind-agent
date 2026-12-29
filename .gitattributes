@@ -2,3 +2,4 @@
 * text=auto eol=lf
 # The database is binary: never touch its line endings or try to diff it.
 *.db binary
+*.pdf binary
