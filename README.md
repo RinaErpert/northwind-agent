@@ -26,7 +26,7 @@
 
 ## הנתונים
 מסד Northwind בגרסת SQLite (`data/northwind.db`, ‏24.7MB), נתונים ציבוריים ובלי מידע אמיתי.
-- 13 טבלאות ו-16 תצוגות (views).
+- 13 טבלאות ו-17 תצוגות (views).
 - 16,282 הזמנות, 609,283 שורות הזמנה, 93 לקוחות, 77 מוצרים, 29 ספקים, 9 עובדים ו-3 משלחים.
 - תאריכי ההזמנות: 10.7.2012 עד 28.10.2023. מונחים יחסיים כמו "השנה האחרונה" או "הרבעון האחרון" נמדדים **ביחס לתאריך האחרון במסד**, ולא ביחס להיום.
 - במסד אין עלות מוצר, ולכן אי אפשר לחשב רווח או שולי רווח. זו אחת השאלות שאין להן תשובה בסט ההערכה.
@@ -84,6 +84,7 @@ python -m ruff check .
 python -m eval.run_eval --model groq-gpt-oss-120b            # כל השאלות
 python -m eval.run_eval --model groq-gpt-oss-120b --resume   # להמשיך אחרי עצירה במכסה היומית
 python -m eval.run_eval --summarize eval/results/*.jsonl      # טבלת c/R ווילסון, בלי קריאות API
+python -m eval.plot                                           # הגרף של עמוד הנחיתה
 python -m eval.toolcall_check --models groq-gpt-oss-120b --repeats 10
 ```
 
