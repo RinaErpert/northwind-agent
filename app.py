@@ -19,7 +19,7 @@ EXAMPLE_QUESTIONS = [
     "מי חמשת הלקוחות עם ההכנסות הגבוהות ביותר ברבעון האחרון?",
     "כמה הזמנות שלח כל משלח?",
     "איזו קטגוריית מוצרים מכרה הכי הרבה?",
-    "מה שולי הרווח לכל מוצר?",  # no answer in the DB: shows the agent does not invent numbers
+    "מה אחוז הרווח על כל מוצר?",  # no answer in the DB: shows the agent does not invent numbers
 ]
 READ_ONLY_NOTICE = "הסוכן פועל בהרשאת קריאה בלבד ואינו משנה נתונים"
 SLEEP_NOTICE = (

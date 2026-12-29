@@ -85,8 +85,14 @@ code, pre, [dir="ltr"] {
   color: #888;
 }
 
-.table td, .table th {
+/* :not([align]) matches Bulma's own rule, which aligns headers to the left. */
+.table td:not([align]), .table th:not([align]) {
   text-align: right;
+}
+
+/* Boxes in one row get the same height. */
+.columns .box {
+  height: 100%;
 }
 
 .eval-chart {
