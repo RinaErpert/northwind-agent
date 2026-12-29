@@ -57,6 +57,68 @@ def test_chart_columns_none_when_not_one_text_one_number(df):
     assert app.chart_columns(df) is None
 
 
+@pytest.mark.parametrize(
+    "ids",
+    [
+        {"CustomerID": ["LAZYK", "BERGS"]},  # text ID
+        {"ShipperID": [1, 2]},  # number ID
+        {"customer_id": [1, 2]},
+    ],
+)
+def test_chart_columns_ignores_an_id_column_next_to_the_name(ids):
+    """Seen on the live app: the model returned ID, name and number, and no chart appeared."""
+    df = pd.DataFrame({**ids, "CompanyName": ["Lazy K", "Berglunds"], "Revenue": [187.0, 120.0]})
+    assert app.chart_columns(df) == ("CompanyName", "Revenue")
+
+
+def test_chart_columns_uses_the_id_when_there_is_no_name():
+    df = pd.DataFrame({"CustomerID": ["LAZYK", "BERGS"], "Revenue": [187.0, 120.0]})
+    assert app.chart_columns(df) == ("CustomerID", "Revenue")
+
+
+def test_chart_columns_none_when_two_rows_have_the_same_label():
+    """Without the ID, two customers with the same name would become one bar with their sum."""
+    df = pd.DataFrame({"ID": [1, 2], "name": ["Dana", "Dana"], "n": [3, 4]})
+    assert app.chart_columns(df) is None
+
+
+def chart_spec(df):
+    label, value = app.chart_columns(df)
+    return app.bar_chart(df, label, value).to_dict()
+
+
+def test_bar_chart_keeps_the_table_order():
+    """A "top 5" answer is sorted largest first by the SQL; the bars must not be re-sorted."""
+    df = pd.DataFrame({"CustomerID": ["LAZYK", "BERGS", "ANATR"], "Revenue": [187.0, 120.0, 114.0]})
+    spec = chart_spec(df)
+    assert spec["encoding"]["y"]["sort"] is None
+    assert [r["label"] for r in spec["datasets"][spec["data"]["name"]]] == [
+        "LAZYK",
+        "BERGS",
+        "ANATR",
+    ]
+
+
+def test_bar_chart_axis_starts_at_zero_and_keeps_the_column_names():
+    spec = chart_spec(app.to_dataframe(TABLE))
+    assert spec["encoding"]["x"]["scale"]["domainMin"] == 0
+    assert spec["encoding"]["x"]["title"] == "Orders"
+    assert spec["encoding"]["y"]["title"] == "CompanyName"
+
+
+def test_bar_chart_negative_values_still_fit():
+    df = pd.DataFrame({"name": ["a", "b"], "change": [-5.0, 3.0]})
+    assert chart_spec(df)["encoding"]["x"]["scale"]["domainMin"] == -5.0
+
+
+def test_bar_chart_column_names_with_colon_and_dot():
+    """Altair reads ':' and '.' in a field name as syntax, so the chart renames the columns."""
+    df = pd.DataFrame({"Ship.Name": ["x", "y"], "Total: 2023": [1, 2]})
+    spec = chart_spec(df)
+    assert spec["encoding"]["x"]["field"] == "value"
+    assert spec["encoding"]["x"]["title"] == "Total: 2023"
+
+
 def test_csv_has_bom_so_hebrew_opens_in_excel():
     data = app.to_csv_bytes(pd.DataFrame({"שם": ["דני"]}))
     assert data.startswith(b"\xef\xbb\xbf")
